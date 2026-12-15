@@ -1264,33 +1264,45 @@
       // ======================================================================
       // RUNNING MUNCH BAR MASCOT (Anthropomorphic 3D Munch Protein Wafer!)
       // ======================================================================
+      const RUNNER_R = 40.6;
       const runner = new THREE.Group();
+      runner.scale.set(1.14, 1.14, 1.14);
+      const runnerBody = new THREE.Group();
+      runner.add(runnerBody);
+      const rShadow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.95, 18),
+        new THREE.MeshBasicMaterial({ color: 0x1A0D0A, transparent: true, opacity: 0.28, depthWrite: false })
+      );
+      rShadow.rotation.x = -Math.PI / 2; rShadow.position.y = 0.12; scene.add(rShadow);
+
       // Exposed cocoa wafer bar crest at top
-      const mWaferTop = mkBox(1.15, 0.72, 0.68, 0x3B2416); mWaferTop.position.y = 3.15; runner.add(mWaferTop);
-      const mWaferLayer = mkBox(1.2, 0.22, 0.72, 0xF59E0B); mWaferLayer.position.y = 3.12; runner.add(mWaferLayer);
+      const mWaferTop = mkBox(1.15, 0.72, 0.68, 0x3B2416); mWaferTop.position.y = 3.15; runnerBody.add(mWaferTop);
+      const mWaferLayer = mkBox(1.2, 0.22, 0.72, 0xF59E0B); mWaferLayer.position.y = 3.12; runnerBody.add(mWaferLayer);
       // Glossy Crimson Munch Wrapper Body + MUNCH Emblem Front/Back
-      const rTorso = mkBox(1.28, 1.68, 0.74, 0xC8102E); rTorso.position.y = 2.05; runner.add(rTorso);
-      const mBelt = mkBox(1.34, 0.26, 0.78, 0xF59E0B); mBelt.position.y = 1.48; runner.add(mBelt);
+      const rTorso = mkBox(1.28, 1.68, 0.74, 0xC8102E); rTorso.position.y = 2.05; runnerBody.add(rTorso);
+      const mBelt = mkBox(1.34, 0.26, 0.78, 0xF59E0B); mBelt.position.y = 1.48; runnerBody.add(mBelt);
       const mSignMat = getSignMat(nestleBrands[5]); // MUNCH PROTEIN WAFER 10g
       const mFrontLbl = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.56), mSignMat);
-      mFrontLbl.position.set(0, 2.0, 0.39); runner.add(mFrontLbl);
+      mFrontLbl.position.set(0, 2.0, 0.39); runnerBody.add(mFrontLbl);
       const mBackLbl = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.56), mSignMat);
-      mBackLbl.position.set(0, 2.0, -0.39); mBackLbl.rotation.y = Math.PI; runner.add(mBackLbl);
-      // Expressive eyes on front & side-angle readability
+      mBackLbl.position.set(0, 2.0, -0.39); mBackLbl.rotation.y = Math.PI; runnerBody.add(mBackLbl);
+      // Expressive eyes on front
       const eyeW = new THREE.MeshBasicMaterial({ color: 0xFFFFFF });
       const eyeP = new THREE.MeshBasicMaterial({ color: 0x2B1810 });
       [-0.24, 0.24].forEach((ex) => {
-        const ew = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 0.08), eyeW); ew.position.set(ex, 2.55, 0.38); runner.add(ew);
-        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.10), eyeP); ep.position.set(ex, 2.55, 0.40); runner.add(ep);
+        const ew = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.26, 0.08), eyeW); ew.position.set(ex, 2.55, 0.38); runnerBody.add(ew);
+        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.10), eyeP); ep.position.set(ex, 2.55, 0.40); runnerBody.add(ep);
       });
-      // Legs + Golden Sneakers + Sprinting Arms
-      const rLegL = mkBox(0.30, 0.95, 0.30, 0x2B1810); rLegL.position.set(-0.30, 0.65, 0); runner.add(rLegL);
+      // Hip-pivoted Legs + Golden Sneakers + Shoulder-pivoted Arms
+      const rLegLPivot = new THREE.Group(); rLegLPivot.position.set(-0.30, 1.12, 0); runnerBody.add(rLegLPivot);
+      const rLegL = mkBox(0.30, 0.95, 0.30, 0x2B1810); rLegL.position.set(0, -0.47, 0); rLegLPivot.add(rLegL);
       const rShoeL = mkBox(0.36, 0.22, 0.48, 0xF59E0B); rShoeL.position.set(0, -0.45, 0.08); rLegL.add(rShoeL);
-      const rLegR = mkBox(0.30, 0.95, 0.30, 0x2B1810); rLegR.position.set(0.30, 0.65, 0); runner.add(rLegR);
+      const rLegRPivot = new THREE.Group(); rLegRPivot.position.set(0.30, 1.12, 0); runnerBody.add(rLegRPivot);
+      const rLegR = mkBox(0.30, 0.95, 0.30, 0x2B1810); rLegR.position.set(0, -0.47, 0); rLegRPivot.add(rLegR);
       const rShoeR = mkBox(0.36, 0.22, 0.48, 0xF59E0B); rShoeR.position.set(0, -0.45, 0.08); rLegR.add(rShoeR);
-      const rArmLPivot = new THREE.Group(); rArmLPivot.position.set(-0.80, 2.52, 0); runner.add(rArmLPivot);
+      const rArmLPivot = new THREE.Group(); rArmLPivot.position.set(-0.80, 2.52, 0); runnerBody.add(rArmLPivot);
       const rArmL = mkBox(0.24, 0.92, 0.24, 0xF59E0B); rArmL.position.set(0, -0.40, 0); rArmLPivot.add(rArmL);
-      const rArmRPivot = new THREE.Group(); rArmRPivot.position.set(0.80, 2.52, 0); runner.add(rArmRPivot);
+      const rArmRPivot = new THREE.Group(); rArmRPivot.position.set(0.80, 2.52, 0); runnerBody.add(rArmRPivot);
       const rArmR = mkBox(0.24, 0.92, 0.24, 0xF59E0B); rArmR.position.set(0, -0.40, 0); rArmRPivot.add(rArmR);
       scene.add(runner);
 
@@ -1390,31 +1402,33 @@
         requestAnimationFrame(animate);
         animClock += 0.025;
 
-        let diff = targetAngle - camAngle;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        camAngle += diff * 0.065;
-
         const stepPx = Math.max(1, stops[1] ? (stops[1].offsetTop - stops[0].offsetTop) : window.innerHeight);
         const scrollProgress = Math.max(0, Math.min(total - 1, window.scrollY / stepPx));
         const scrollGoalAngle = (scrollProgress / 16) * Math.PI * 2 - Math.PI / 2;
+
+        // Smooth camera angle follows live scroll progress seamlessly
+        let diff = scrollGoalAngle - camAngle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        camAngle += diff * 0.11;
 
         let dAng = 0;
         if (munchRunActive) {
           dAng = 0.015;
           runnerAngle += dAng;
         } else {
+          // Slight 0.068 ease keeps Running Munch trailing visibly into the center-road view during slide transitions!
           const rDiff = scrollGoalAngle - runnerAngle;
-          dAng = rDiff * 0.24;
+          dAng = rDiff * 0.068;
           runnerAngle += dAng;
         }
 
         const rSpeed = Math.abs(dAng);
-        const isMoving = munchRunActive || rSpeed > 0.00055;
+        const isMoving = munchRunActive || rSpeed > 0.0005;
 
         // Check if cursor is hovering near/over Running Munch mascot
         let hoverNear = false;
-        const projMunch = runner.position.clone().add(new THREE.Vector3(0, 2.1, 0)).project(camera);
+        const projMunch = runner.position.clone().add(new THREE.Vector3(0, 2.2, 0)).project(camera);
         const mScrX = (projMunch.x * 0.5 + 0.5) * window.innerWidth;
         const mScrY = (-projMunch.y * 0.5 + 0.5) * window.innerHeight;
         if (pointerActive && !isMapMode && !expandedStop && projMunch.z < 1) {
@@ -1428,22 +1442,23 @@
         isHoveringMunch = hoverNear;
 
         if (isMoving) {
-          stridePhase += rSpeed * 44;
-          runnerBounce = Math.abs(Math.sin(stridePhase)) * Math.min(0.55, rSpeed * 26);
-          const swingAmp = Math.min(0.85, 0.3 + rSpeed * 22);
+          stridePhase += Math.max(0.24, rSpeed * 86);
+          runnerBounce = Math.abs(Math.sin(stridePhase)) * Math.min(0.62, 0.24 + rSpeed * 24);
+          const swingAmp = Math.min(1.02, 0.56 + rSpeed * 26);
           const swing = Math.sin(stridePhase) * swingAmp;
-          rLegL.rotation.x = swing; rLegR.rotation.x = -swing;
-          rArmLPivot.rotation.x = -swing; rArmLPivot.rotation.z *= 0.8;
+          rLegLPivot.rotation.x = swing; rLegRPivot.rotation.x = -swing;
+          rArmLPivot.rotation.x = -swing * 1.05; rArmLPivot.rotation.z *= 0.8;
           if (!isHoveringMunch) {
-            rArmRPivot.rotation.x = swing; rArmRPivot.rotation.z *= 0.8;
+            rArmRPivot.rotation.x = swing * 1.05; rArmRPivot.rotation.z *= 0.8;
           }
+          runnerBody.rotation.x += (0.22 - runnerBody.rotation.x) * 0.2;
           runner.rotation.y = -runnerAngle + (dAng >= 0 ? 0 : Math.PI);
         } else {
-          runnerBounce *= 0.7;
-          rLegL.rotation.x *= 0.72; rLegR.rotation.x *= 0.72;
+          runnerBounce *= 0.72;
+          runnerBody.rotation.x *= 0.75;
+          rLegLPivot.rotation.x *= 0.72; rLegRPivot.rotation.x *= 0.72;
           rArmLPivot.rotation.x *= 0.72;
           if (isHoveringMunch) {
-            // Turn gently toward camera/viewer while waving!
             const faceCamY = Math.atan2(camera.position.x - runner.position.x, camera.position.z - runner.position.z);
             let fDiff = faceCamY - runner.rotation.y;
             while (fDiff > Math.PI) fDiff -= Math.PI * 2;
@@ -1458,10 +1473,9 @@
         }
 
         if (isHoveringMunch) {
-          // Joyful overhead arm wave!
           rArmRPivot.rotation.z += (2.45 + Math.sin(animClock * 11) * 0.45 - rArmRPivot.rotation.z) * 0.28;
           rArmRPivot.rotation.x += (-0.35 - rArmRPivot.rotation.x) * 0.25;
-          const headProj = runner.position.clone().add(new THREE.Vector3(0, 4.15, 0)).project(camera);
+          const headProj = runner.position.clone().add(new THREE.Vector3(0, 4.35, 0)).project(camera);
           const rawX = (headProj.x * 0.5 + 0.5) * window.innerWidth;
           const rawY = (-headProj.y * 0.5 + 0.5) * window.innerHeight;
           waveTip.style.left = `${Math.max(140, Math.min(window.innerWidth - 140, rawX))}px`;
@@ -1470,7 +1484,11 @@
         } else {
           waveTip.classList.remove('show');
         }
-        runner.position.set(Math.cos(runnerAngle) * ROAD_R, runnerBounce, Math.sin(runnerAngle) * ROAD_R);
+        const rx = Math.cos(runnerAngle) * RUNNER_R, rz = Math.sin(runnerAngle) * RUNNER_R;
+        runner.position.set(rx, runnerBounce, rz);
+        rShadow.position.set(rx, 0.12, rz);
+        const sScale = Math.max(0.65, 1.0 - runnerBounce * 0.45);
+        rShadow.scale.set(sScale, sScale, 1);
 
         // Traffic cruising smoothly in both directions around boulevard
         traffic.forEach((t) => {
@@ -1521,9 +1539,9 @@
           desiredPos = new THREE.Vector3(0, 156, 16);
           desiredLook = new THREE.Vector3(0, 0, 0);
         } else {
-          const rCam = 22.8;
+          const rCam = 22.0;
           const bx = Math.cos(camAngle) * STOP_R, bz = Math.sin(camAngle) * STOP_R;
-          const tx = -Math.sin(camAngle) * 12.0 * sideSign, tz = Math.cos(camAngle) * 12.0 * sideSign;
+          const tx = -Math.sin(camAngle) * 11.2 * sideSign, tz = Math.cos(camAngle) * 11.2 * sideSign;
           desiredPos = new THREE.Vector3(Math.cos(camAngle) * rCam + tx * 0.50, 9.2, Math.sin(camAngle) * rCam + tz * 0.50);
           desiredLook = new THREE.Vector3(bx + tx, 3.4, bz + tz);
         }
