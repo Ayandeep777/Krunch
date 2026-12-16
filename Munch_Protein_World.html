@@ -1339,6 +1339,8 @@
       let userManualShrinkStop = -1;
       let arriveFrames = 0;
       let pendingFlyTimer = null;
+      let isProgrammaticFly = false;
+      let flyRafId = null;
 
       function toggleExpand(stopEl, force, isUserAction = true) {
         const card = stopEl.querySelector('.slide-card');
@@ -1370,20 +1372,48 @@
         });
       });
 
+      function smoothScrollToY(targetY, durationMs) {
+        if (flyRafId) { cancelAnimationFrame(flyRafId); flyRafId = null; }
+        const startY = window.scrollY;
+        const delta = targetY - startY;
+        if (Math.abs(delta) < 2) { isProgrammaticFly = false; return; }
+        isProgrammaticFly = true;
+        document.documentElement.style.scrollSnapType = 'none';
+        document.documentElement.style.scrollBehavior = 'auto';
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / durationMs);
+          const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          window.scrollTo(0, startY + delta * eased);
+          if (p < 1) {
+            flyRafId = requestAnimationFrame(step);
+          } else {
+            flyRafId = null;
+            isProgrammaticFly = false;
+            document.documentElement.style.scrollSnapType = '';
+            document.documentElement.style.scrollBehavior = '';
+          }
+        }
+        flyRafId = requestAnimationFrame(step);
+      }
+
       window.flyToStop = function(i) {
         if (pendingFlyTimer) { clearTimeout(pendingFlyTimer); pendingFlyTimer = null; }
+        if (flyRafId) { cancelAnimationFrame(flyRafId); flyRafId = null; isProgrammaticFly = false; }
         const wasExpanded = !!expandedStop;
         if (expandedStop) toggleExpand(expandedStop, false, false);
         userManualShrinkStop = -1;
         arriveFrames = 0;
         const next = ((i % total) + total) % total;
+        const targetY = stops[next].offsetTop;
+        const runDur = wasExpanded ? 2500 : 2700;
         if (wasExpanded) {
           pendingFlyTimer = setTimeout(() => {
-            stops[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
             pendingFlyTimer = null;
+            smoothScrollToY(targetY, runDur);
           }, 220);
         } else {
-          stops[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          smoothScrollToY(targetY, runDur);
         }
       };
 
@@ -1449,7 +1479,7 @@
         }
 
         const rSpeed = Math.abs(dAng);
-        const isMoving = munchRunActive || rSpeed > 0.0014;
+        const isMoving = munchRunActive || isProgrammaticFly || rSpeed > 0.00065;
         const onStartSlide = (currentStop === 0 && !isMoving && !munchRunActive);
         const onEndSlide = (currentStop === total - 1 && !isMoving && !munchRunActive);
 
@@ -1470,9 +1500,9 @@
         const isWaving = isHoveringMunch || (!expandedStop && onEndSlide) || onEndSlide;
 
         if (isMoving) {
-          stridePhase += Math.max(0.24, rSpeed * 86);
-          runnerBounce = Math.abs(Math.sin(stridePhase)) * Math.min(0.62, 0.24 + rSpeed * 24);
-          const swingAmp = Math.min(1.02, 0.56 + rSpeed * 26);
+          stridePhase += Math.max(0.18, rSpeed * 115);
+          runnerBounce = Math.abs(Math.sin(stridePhase)) * Math.min(0.62, 0.30 + rSpeed * 35);
+          const swingAmp = Math.min(1.05, 0.58 + rSpeed * 45);
           const swing = Math.sin(stridePhase) * swingAmp;
           rLegLPivot.rotation.x = swing; rLegRPivot.rotation.x = -swing;
           rArmLPivot.rotation.x = -swing * 1.05; rArmLPivot.rotation.z *= 0.8;
@@ -1534,15 +1564,15 @@
         const sScale = Math.max(0.65, 1.0 - runnerBounce * 0.45);
         rShadow.scale.set(sScale, sScale, 1);
 
-        // Shrink -> Munch Runs -> Auto-Expand cleanly (~1.1-1.3s total transition!)
+        // Shrink -> ~2.7s Munch Runs -> Auto-Expand after arrival (except Slide 01 which starts docked for greeting!)
         const stopTop = stops[currentStop] ? stops[currentStop].offsetTop : 0;
         const scrollSettled = Math.abs(window.scrollY - stopTop) < 16;
         const camSettled = Math.abs(diff) < 0.025;
         const runnerSettled = !isMoving && Math.abs(scrollGoalAngle - runnerAngle) < 0.022;
-        if (loader.classList.contains('done') && !pendingFlyTimer && scrollSettled && camSettled && runnerSettled && overlaysClosed) {
-          if (autoExpand && !expandedStop && userManualShrinkStop !== currentStop) {
+        if (loader.classList.contains('done') && !pendingFlyTimer && !isProgrammaticFly && scrollSettled && camSettled && runnerSettled && overlaysClosed) {
+          if (autoExpand && currentStop > 0 && !expandedStop && userManualShrinkStop !== currentStop) {
             arriveFrames++;
-            if (arriveFrames >= 10) {
+            if (arriveFrames >= 12) {
               toggleExpand(stops[currentStop], true, false);
               arriveFrames = 0;
             }
@@ -1639,12 +1669,13 @@
         autoExpand = !autoExpand;
         e.target.classList.toggle('on', autoExpand);
         if (!autoExpand && expandedStop) toggleExpand(expandedStop, false, true);
-        else if (autoExpand && !expandedStop) { userManualShrinkStop = -1; arriveFrames = 20; }
+        else if (autoExpand && currentStop > 0 && !expandedStop) { userManualShrinkStop = -1; arriveFrames = 12; }
       });
       document.getElementById('btnRunMunch').addEventListener('click', () => setRunMunch(!munchRunActive));
       document.getElementById('btnLoopStart').addEventListener('click', () => { toggleMap(false); flyToStop(0); });
 
       window.addEventListener('scroll', () => {
+        if (isProgrammaticFly) return;
         const stopTop = stops[currentStop] ? stops[currentStop].offsetTop : 0;
         if (!pendingFlyTimer && Math.abs(window.scrollY - stopTop) > 40) {
           if (expandedStop) toggleExpand(expandedStop, false, false);
@@ -1667,7 +1698,7 @@
         if (Math.abs(e.deltaY) < 12) return;
         e.preventDefault();
         const now = Date.now();
-        if (now - wheelCooldown > 950) {
+        if (now - wheelCooldown > 1200) {
           wheelCooldown = now;
           flyToStop(currentStop + (e.deltaY > 0 ? 1 : -1));
         }
