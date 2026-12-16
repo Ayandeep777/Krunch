@@ -89,6 +89,8 @@
     .slide-card--dark .takeaway-strip { border-left-color: var(--gold); background: rgba(245,158,11,0.1); color: #FAF3E8; }
     #munchWaveTip { position: fixed; pointer-events: none; z-index: 112; transform: translate(-50%, -100%); max-width: 280px; white-space: normal; text-align: center; line-height: 1.32; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 0 4px 0 var(--crimson); border-radius: 3px; padding: 6px 11px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; opacity: 0; transition: opacity 180ms ease; }
     #munchWaveTip.show { opacity: 1; }
+    #munchWaveTip.farewell-tip { max-width: 340px; font-size: 12.5px; padding: 10px 16px; border-width: 2px; box-shadow: 0 5px 0 var(--crimson); }
+    .stop[data-i="16"] { pointer-events: none; }
     .slide-card.expanded .h2-title { font-size: clamp(25px, 2.4vw, 34px); margin-bottom: 4px; }
     .slide-card.expanded .body-p { font-size: 15px; line-height: 1.5; }
     .slide-card.expanded .m-big { font-size: 23px; }
@@ -171,7 +173,8 @@
       body { background: #FFF; }
       #world3d, #loader, .top-hud, .ticks, .pbar, .dock, #mapOverlay, #munchWaveTip, .notes-pop, .exp-btn, #btnLoopStart { display: none !important; }
       .stop { height: auto !important; min-height: 0 !important; padding: 12mm 10mm !important; page-break-after: always; break-after: page; display: block !important; opacity: 1 !important; }
-      .stop:last-child { page-break-after: auto; break-after: auto; }
+      .stop:last-child, .stop[data-i="15"] { page-break-after: auto; break-after: auto; }
+      .stop[data-i="16"] { display: none !important; }
       .slide-card { width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
       .slide-card--dark { background: #21100C !important; color: #FAF3E8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -828,45 +831,9 @@
       </article>
     </section>
 
-    <!-- 17 -->
+    <!-- 17: Dedicated 3D Zoom-In Farewell (No Slide Card) -->
     <section class="stop" data-i="16" data-side="l" data-name="17 · Thank You"
-      data-notes="Thank you sincerely for listening to our presentation so patiently! Krunch by Nestlé unites 10g daily protein with crispy wafer joy at Rs 35 across 6.2 million Indian retail touchpoints. Look at Krunch waving goodbye on the Farewell Stage—press Next or Loop Clockwise to tour Nestlé City again from Slide 01.">
-      <article class="slide-card slide-card--dark">
-        <div class="eyebrow"><span class="gld">17 / 17 · THANK YOU FOR LISTENING · Q&amp;A</span><span>GROUP 3 · IIM JAMMU</span></div>
-        <div class="scene-badge">3D LANDMARK: KRUNCH FAREWELL STAGE · WAVING GOODBYE</div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:4px;">
-          <h2 class="h2-title" style="margin-bottom:0;">Thank you all for <span class="gld">listening so patiently!</span></h2>
-          <svg width="126" height="58" viewBox="0 0 134 62" style="flex-shrink:0;">
-            <rect x="2" y="2" width="130" height="58" rx="5" fill="#C8102E" stroke="#F59E0B" stroke-width="2"/>
-            <rect x="8" y="6" width="54" height="12" rx="2" fill="#3B2416" stroke="#F59E0B" stroke-width="0.8"/>
-            <text x="35" y="14.5" text-anchor="middle" fill="#FAF3E8" font-family="Inter Tight, sans-serif" font-weight="700" font-size="7.5">by Nestlé</text>
-            <g transform="skewX(-8)">
-              <text x="72" y="34" text-anchor="middle" fill="#FFFDF9" font-family="Inter Tight, sans-serif" font-weight="900" font-size="18" letter-spacing="0.4">KRUNCH</text>
-            </g>
-            <rect x="8" y="41" width="118" height="14" rx="2" fill="#3B2416" stroke="#F59E0B" stroke-width="1"/>
-            <text x="67" y="50.5" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-weight="700" font-size="8.2">10g PROTEIN | REAL CRUNCH</text>
-          </svg>
-        </div>
-        <p class="body-p muted">From all seven of us in <strong>Group 3</strong> (IIM Jammu MBA Trimester 5 — PBM), thank you for your attention, patience, and questions throughout our 17-landmark journey through Nestlé City.</p>
-        <div class="m-grid">
-          <div class="m-cell"><div class="m-big gld">10g · ₹35</div><div class="m-cap">Everyday Protein Wafer</div></div>
-          <div class="m-cell"><div class="m-big gld">6.2M</div><div class="m-cap">Kirana + Q-Com Reach</div></div>
-          <div class="m-cell"><div class="m-big gld">SDG 12·8</div><div class="m-cap">Verified &amp; Inclusive</div></div>
-        </div>
-        <div class="box-panel">
-          <div class="panel-hd">Executive Thesis Recap · Krunch by Nestlé</div>
-          <div class="l-list" style="margin:0;">
-            <div class="l-row"><span>1. Market Gap</span><span class="l-dots"></span><span class="l-val">6 in 10 Urban Deficit · ₹60–140 Wall</span></div>
-            <div class="l-row"><span>2. Brand Fit</span><span class="l-dots"></span><span class="l-val">Endorsed "Krunch by Nestlé" Protects Munch</span></div>
-            <div class="l-row"><span>3. Impact</span><span class="l-dots"></span><span class="l-val">~2.5× Margin Uplift · Zero Cold Chain</span></div>
-          </div>
-        </div>
-        <div class="takeaway-strip" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div><strong>Floor Open for Q&amp;A!</strong> Look right — <strong>Krunch</strong> is waving goodbye from the Farewell Stage.</div>
-          <button class="t-btn on" id="btnLoopStart" style="white-space:nowrap; flex-shrink:0;">Loop Clockwise to 01 ↻</button>
-        </div>
-      </article>
-    </section>
+      data-notes="Zooming in on Krunch at the Farewell Stage! Krunch waves goodbye and thanks everyone for listening to our presentation. Press Next (→) or scroll down to loop clockwise back to Slide 01."></section>
   </main>
 
   <nav class="dock">
@@ -1402,6 +1369,7 @@
 
       function toggleExpand(stopEl, force, isUserAction = true) {
         const card = stopEl.querySelector('.slide-card');
+        if (!card) return;
         const btn = stopEl.querySelector('.exp-btn');
         const shouldOpen = typeof force === 'boolean' ? force : !card.classList.contains('expanded');
         if (expandedStop && expandedStop !== stopEl) toggleExpand(expandedStop, false, false);
@@ -1651,20 +1619,21 @@
         if (showTip) {
           waveTip.textContent = onStartSlide
             ? '💬 Let me take you a ride on the city for the Krunch!'
-            : (onEndSlide ? '👋 Thank you all for listening to our presentation so patiently! Press Next (→) to loop clockwise!' : '👋 Hey! Krunch by Nestlé · 10g @ ₹35!');
+            : (onEndSlide ? '👋 Thank you all for listening to our presentation!' : '👋 Hey! Krunch by Nestlé · 10g @ ₹35!');
+          waveTip.classList.toggle('farewell-tip', onEndSlide);
           if (expandedStop) {
             waveTip.style.left = (onStartSlide || onEndSlide) ? `${Math.max(165, window.innerWidth - 165)}px` : '165px';
             waveTip.style.top = `${window.innerHeight - 18}px`;
           } else {
-            const headProj = runner.position.clone().add(new THREE.Vector3(0, 4.35, 0)).project(camera);
+            const headProj = runner.position.clone().add(new THREE.Vector3(0, onEndSlide ? 3.85 : 4.35, 0)).project(camera);
             const rawX = (headProj.x * 0.5 + 0.5) * window.innerWidth;
             const rawY = (-headProj.y * 0.5 + 0.5) * window.innerHeight;
-            waveTip.style.left = `${Math.max(155, Math.min(window.innerWidth - 155, rawX))}px`;
-            waveTip.style.top = `${Math.max(56, Math.min(window.innerHeight - 75, rawY))}px`;
+            waveTip.style.left = `${Math.max(175, Math.min(window.innerWidth - 175, rawX))}px`;
+            waveTip.style.top = `${Math.max(66, Math.min(window.innerHeight - 75, rawY))}px`;
           }
           waveTip.classList.add('show');
         } else {
-          waveTip.classList.remove('show');
+          waveTip.classList.remove('show', 'farewell-tip');
         }
         const rx = Math.cos(runnerAngle) * RUNNER_R, rz = Math.sin(runnerAngle) * RUNNER_R;
         runner.position.set(rx, runnerBounce, rz);
@@ -1741,8 +1710,22 @@
           const rCam = 22.0;
           const bx = Math.cos(camAngle) * STOP_R, bz = Math.sin(camAngle) * STOP_R;
           const tx = -Math.sin(camAngle) * 11.2 * sideSign, tz = Math.cos(camAngle) * 11.2 * sideSign;
-          desiredPos = new THREE.Vector3(Math.cos(camAngle) * rCam + tx * 0.50, 9.2, Math.sin(camAngle) * rCam + tz * 0.50);
-          desiredLook = new THREE.Vector3(bx + tx, 3.4, bz + tz);
+          const cruisePos = new THREE.Vector3(Math.cos(camAngle) * rCam + tx * 0.50, 9.2, Math.sin(camAngle) * rCam + tz * 0.50);
+          const cruiseLook = new THREE.Vector3(bx + tx, 3.4, bz + tz);
+          const distToEnd = Math.abs(scrollProgress - (total - 1));
+          const endZoomMix = distToEnd < 0.4 ? Math.pow(1 - distToEnd / 0.4, 2) : 0;
+          if (endZoomMix > 0.001) {
+            const kR = RUNNER_R;
+            const kx = Math.cos(camAngle) * kR, kz = Math.sin(camAngle) * kR;
+            const rTanX = -Math.sin(camAngle), rTanZ = Math.cos(camAngle);
+            const zoomPos = new THREE.Vector3(Math.cos(camAngle) * (kR - 8.4) + rTanX * 0.65, 3.35, Math.sin(camAngle) * (kR - 8.4) + rTanZ * 0.65);
+            const zoomLook = new THREE.Vector3(kx - rTanX * 0.55, 2.35, kz - rTanZ * 0.55);
+            desiredPos = cruisePos.lerp(zoomPos, endZoomMix);
+            desiredLook = cruiseLook.lerp(zoomLook, endZoomMix);
+          } else {
+            desiredPos = cruisePos;
+            desiredLook = cruiseLook;
+          }
         }
         camPos.lerp(desiredPos, 0.07);
         camLook.lerp(desiredLook, 0.08);
@@ -1780,7 +1763,8 @@
         else if (autoExpand && currentStop > 0 && currentStop < total - 1 && !expandedStop) { userManualShrinkStop = -1; arriveFrames = 12; }
       });
       document.getElementById('btnRunMunch').addEventListener('click', () => setRunMunch(!munchRunActive));
-      document.getElementById('btnLoopStart').addEventListener('click', () => { toggleMap(false); flyToStop(total); });
+      const btnLoopStartEl = document.getElementById('btnLoopStart');
+      if (btnLoopStartEl) btnLoopStartEl.addEventListener('click', () => { toggleMap(false); flyToStop(total); });
 
       window.addEventListener('scroll', () => {
         if (isProgrammaticFly) return;

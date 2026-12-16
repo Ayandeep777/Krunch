@@ -24,7 +24,7 @@
 ---
 
 ## Interactive Presentation Controls
-- **Navigate Slides (1–17):** Mouse scroll, `←` / `→` / `↑` / `↓`, `Space`, `PageUp` / `PageDown`, or the bottom dock arrows (`←` / `→`). Advancing runs the 3D **KRUNCH** mascot ~3 seconds clockwise along the Nestlé City boulevard before auto-expanding Slides 02–16 (Slide 01 greets at the Plaza; Slide 17 docks at the Farewell Stage while KRUNCH waves goodbye and loops clockwise back to 01).
+- **Navigate Slides (1–17):** Mouse scroll, `←` / `→` / `↑` / `↓`, `Space`, `PageUp` / `PageDown`, or the bottom dock arrows (`←` / `→`). Advancing runs the 3D **KRUNCH** mascot ~3 seconds clockwise along the Nestlé City boulevard before auto-expanding Slides 02–16 (Slide 01 greets at the Plaza; Stop 17 zooms right up to KRUNCH waving goodbye with no extra slide, then loops clockwise back to 01).
 - **Expand / Shrink Any Slide:** Click **`⤢ Expand`** on any slide card (or press **`E`**) to enlarge that card; click **`⤡ Back to City`** (or press **`Esc`**) to return to the 3D city view.
 - **Overhead City Map:** Click **`City Map`** (or press **`M`**) to jump directly to any of the 17 landmarks.
 - **Speaker Notes:** Click **`Notes (N)`** (or press **`N`**) for presenter talking points.
