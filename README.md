@@ -34,7 +34,7 @@
 ---
 
 ## How to Deploy the Site
-1. Open GitHub repository **Settings → Pages**: `https://github.com/Ayandeep777/Protein_Munch/settings/pages`
+1. Open GitHub repository **Settings → Pages**: `https://github.com/Ayandeep777/Krunch/settings/pages`
 2. Select **Deploy from a branch** → Branch **`main`** → **`/ (root)`** → **Save**.
-3. Open live URL: `https://ayandeep777.github.io/Protein_Munch/`
+3. Open live URL: `https://ayandeep777.github.io/Krunch/`
 4. **Offline Sharing:** Double-click `Krunch_Protein_World.html` in Chrome, Edge, or Safari (works offline with zero server).
