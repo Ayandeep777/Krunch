@@ -24,11 +24,11 @@
 ---
 
 ## Interactive Presentation Controls
-- **Navigate Slides (1–16):** Mouse scroll, `←` / `→` / `↑` / `↓`, `Space`, `PageUp` / `PageDown`, or the bottom dock arrows (`←` / `→`). Advancing runs the 3D **KRUNCH** mascot ~3 seconds along the Nestlé City boulevard before auto-expanding Slides 02–16 (Slide 01 starts docked while KRUNCH greets you).
+- **Navigate Slides (1–17):** Mouse scroll, `←` / `→` / `↑` / `↓`, `Space`, `PageUp` / `PageDown`, or the bottom dock arrows (`←` / `→`). Advancing runs the 3D **KRUNCH** mascot ~3 seconds clockwise along the Nestlé City boulevard before auto-expanding Slides 02–16 (Slide 01 greets at the Plaza; Slide 17 docks at the Farewell Stage while KRUNCH waves goodbye and loops clockwise back to 01).
 - **Expand / Shrink Any Slide:** Click **`⤢ Expand`** on any slide card (or press **`E`**) to enlarge that card; click **`⤡ Back to City`** (or press **`Esc`**) to return to the 3D city view.
-- **Overhead City Map:** Click **`City Map`** (or press **`M`**) to jump directly to any of the 16 landmarks.
+- **Overhead City Map:** Click **`City Map`** (or press **`M`**) to jump directly to any of the 17 landmarks.
 - **Speaker Notes:** Click **`Notes (N)`** (or press **`N`**) for presenter talking points.
-- **Faculty PDF Handout:** Click **`Share / PDF`** → **`Save 16-Slide Faculty PDF`** to print or save all 16 slides cleanly one per page.
+- **Faculty PDF Handout:** Click **`Share / PDF`** → **`Save 17-Slide Faculty PDF`** to print or save all 17 slides cleanly one per page.
 - **Theme Toggle:** Click **`☀` / `☾`** in the top-right bar to switch between **Golden Day** and **Cacao Night**.
 
 ---
