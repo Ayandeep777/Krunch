@@ -87,7 +87,7 @@
     .slide-card.expanded { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) !important; width: min(1080px, 86vw); min-height: 0; max-height: calc(100svh - 126px); z-index: 10; padding: 24px 30px 22px; gap: 11px; box-shadow: 0 20px 52px rgba(0,0,0,0.44), 0 8px 0 var(--shadow); }
     .takeaway-strip { padding: 8px 11px; border-left: 3.5px solid var(--crimson); background: rgba(200,16,46,0.06); border-radius: 2px; font-size: 11.5px; line-height: 1.42; font-weight: 500; }
     .slide-card--dark .takeaway-strip { border-left-color: var(--gold); background: rgba(245,158,11,0.1); color: #FAF3E8; }
-    #munchWaveTip { position: fixed; pointer-events: none; z-index: 95; transform: translate(-50%, -100%); background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 0 4px 0 var(--crimson); border-radius: 3px; padding: 5px 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; white-space: nowrap; opacity: 0; transition: opacity 180ms ease; }
+    #munchWaveTip { position: fixed; pointer-events: none; z-index: 112; transform: translate(-50%, -100%); max-width: 280px; white-space: normal; text-align: center; line-height: 1.32; background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 0 4px 0 var(--crimson); border-radius: 3px; padding: 6px 11px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; opacity: 0; transition: opacity 180ms ease; }
     #munchWaveTip.show { opacity: 1; }
     .slide-card.expanded .h2-title { font-size: clamp(25px, 2.4vw, 34px); margin-bottom: 4px; }
     .slide-card.expanded .body-p { font-size: 15px; line-height: 1.5; }
@@ -1450,6 +1450,8 @@
 
         const rSpeed = Math.abs(dAng);
         const isMoving = munchRunActive || rSpeed > 0.0014;
+        const onStartSlide = (currentStop === 0 && !isMoving && !munchRunActive);
+        const onEndSlide = (currentStop === total - 1 && !isMoving && !munchRunActive);
 
         // Check if cursor is hovering near/over Running Munch mascot
         let hoverNear = false;
@@ -1465,6 +1467,7 @@
           }
         }
         isHoveringMunch = hoverNear;
+        const isWaving = isHoveringMunch || (!expandedStop && onEndSlide) || onEndSlide;
 
         if (isMoving) {
           stridePhase += Math.max(0.24, rSpeed * 86);
@@ -1483,13 +1486,14 @@
           runnerBody.rotation.x *= 0.75;
           rLegLPivot.rotation.x *= 0.72; rLegRPivot.rotation.x *= 0.72;
           rArmLPivot.rotation.x *= 0.72;
-          if (isHoveringMunch) {
+          if (isWaving || onStartSlide) {
             const faceCamY = Math.atan2(camera.position.x - runner.position.x, camera.position.z - runner.position.z);
             let fDiff = faceCamY - runner.rotation.y;
             while (fDiff > Math.PI) fDiff -= Math.PI * 2;
             while (fDiff < -Math.PI) fDiff += Math.PI * 2;
             runner.rotation.y += fDiff * 0.14;
-            rArmLPivot.rotation.z += (-0.28 - rArmLPivot.rotation.z) * 0.2;
+            if (isWaving) rArmLPivot.rotation.z += (-0.28 - rArmLPivot.rotation.z) * 0.2;
+            else rArmLPivot.rotation.z *= 0.76;
           } else {
             rArmLPivot.rotation.z *= 0.76;
             rArmRPivot.rotation.x *= 0.76; rArmRPivot.rotation.z *= 0.76;
@@ -1497,14 +1501,29 @@
           }
         }
 
-        if (isHoveringMunch) {
+        if (isWaving) {
           rArmRPivot.rotation.z += (2.45 + Math.sin(animClock * 11) * 0.45 - rArmRPivot.rotation.z) * 0.28;
           rArmRPivot.rotation.x += (-0.35 - rArmRPivot.rotation.x) * 0.25;
-          const headProj = runner.position.clone().add(new THREE.Vector3(0, 4.35, 0)).project(camera);
-          const rawX = (headProj.x * 0.5 + 0.5) * window.innerWidth;
-          const rawY = (-headProj.y * 0.5 + 0.5) * window.innerHeight;
-          waveTip.style.left = `${Math.max(140, Math.min(window.innerWidth - 140, rawX))}px`;
-          waveTip.style.top = `${Math.max(56, Math.min(window.innerHeight - 80, rawY))}px`;
+        } else if (!isMoving) {
+          rArmRPivot.rotation.x *= 0.76; rArmRPivot.rotation.z *= 0.76;
+        }
+
+        const overlaysClosed = !isMapMode && !notesPop.classList.contains('open') && !sharePop.classList.contains('open');
+        const showTip = loader.classList.contains('done') && overlaysClosed && (isHoveringMunch || onStartSlide || onEndSlide);
+        if (showTip) {
+          waveTip.textContent = onStartSlide
+            ? '💬 Let me take you a ride on the city for the Munch!'
+            : (onEndSlide ? '🙏 Thank you! Press Next (→) for Slide 1' : '👋 Hey! Munch Protein · 10g @ ₹35!');
+          if (expandedStop) {
+            waveTip.style.left = onStartSlide ? `${Math.max(165, window.innerWidth - 165)}px` : '165px';
+            waveTip.style.top = `${window.innerHeight - 18}px`;
+          } else {
+            const headProj = runner.position.clone().add(new THREE.Vector3(0, 4.35, 0)).project(camera);
+            const rawX = (headProj.x * 0.5 + 0.5) * window.innerWidth;
+            const rawY = (-headProj.y * 0.5 + 0.5) * window.innerHeight;
+            waveTip.style.left = `${Math.max(155, Math.min(window.innerWidth - 155, rawX))}px`;
+            waveTip.style.top = `${Math.max(56, Math.min(window.innerHeight - 75, rawY))}px`;
+          }
           waveTip.classList.add('show');
         } else {
           waveTip.classList.remove('show');
@@ -1520,7 +1539,6 @@
         const scrollSettled = Math.abs(window.scrollY - stopTop) < 16;
         const camSettled = Math.abs(diff) < 0.025;
         const runnerSettled = !isMoving && Math.abs(scrollGoalAngle - runnerAngle) < 0.022;
-        const overlaysClosed = !isMapMode && !notesPop.classList.contains('open') && !sharePop.classList.contains('open');
         if (loader.classList.contains('done') && !pendingFlyTimer && scrollSettled && camSettled && runnerSettled && overlaysClosed) {
           if (autoExpand && !expandedStop && userManualShrinkStop !== currentStop) {
             arriveFrames++;
