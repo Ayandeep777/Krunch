@@ -101,7 +101,7 @@
     .slide-card.expanded .t-table th { font-size: 10.5px; }
     .slide-card.expanded .b-row { font-size: 12.5px; }
     .slide-card.expanded .b-track { height: 15px; }
-    .slide-card.expanded .mini-photo { height: 155px; }
+    .slide-card.expanded .mini-photo, .slide-card.expanded .persona-photo { height: auto; }
     .slide-card--dark { background: #21100C; color: #FAF3E8; border-color: #D97706; box-shadow: 0 7px 0 #0D0503; }
     .slide-card--ivory { background: var(--ivory); }
     .slide-card--dark .muted { color: #DECBB8; }
@@ -166,7 +166,8 @@
 
     .scene-badge { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; background: rgba(200,16,46,0.1); border: 1px solid var(--crimson); color: var(--crimson); font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2.5px 8px; border-radius: 2px; margin: 0; }
     .slide-card--dark .scene-badge { background: rgba(245,158,11,0.14); border-color: var(--gold); color: var(--gold); }
-    .mini-photo { width: 100%; height: 96px; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 2px; margin: 4px 0; display: block; }
+    .mini-photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; border: 1.5px solid var(--ink); border-radius: 2px; margin: 4px 0; display: block; }
+    .persona-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; border: 1.5px solid var(--ink); border-radius: 2px; margin: 0 0 5px; display: block; }
 
     @media print {
       html { scroll-snap-type: none; background: #FFF; }
@@ -371,7 +372,7 @@
             </div>
           </div>
           <div class="box-panel">
-            <img class="mini-photo" style="height:108px;margin:0 0 6px;" src="./assets/kirana-counter.jpg" alt="Krunch Kirana dispenser" />
+            <img class="mini-photo" style="margin:0 0 6px;" src="./assets/kirana-counter.jpg" alt="Krunch Kirana dispenser" />
             <div style="font-size:10.5px; font-weight:700; color:var(--crimson); margin-bottom:2px;">BASELINE: REGULAR MUNCH</div>
             <div style="font-size:11px; color:var(--ink2);">~1g protein @ ₹10–₹20 treat; protected while Krunch owns ₹35 protein.</div>
           </div>
@@ -480,17 +481,17 @@
         <h2 class="h2-title">Three 18–35 segments across <span class="acc">4 daily snacking rituals</span></h2>
         <div class="m-grid" style="margin-bottom:6px;">
           <div class="box-panel" style="padding:6px;">
-            <img class="mini-photo" style="height:68px;margin:0 0 4px;" src="./assets/persona-campus.jpg" alt="Campus"/>
+            <img class="persona-photo" src="./assets/persona-campus.jpg" alt="Campus"/>
             <div style="font-size:11px;font-weight:800;">Campus Hustler</div>
             <div style="font-size:10px;color:var(--ink2);">4 PM Study Break · Budget ₹35</div>
           </div>
           <div class="box-panel" style="padding:6px;">
-            <img class="mini-photo" style="height:68px;margin:0 0 4px;" src="./assets/persona-office.jpg" alt="Office"/>
+            <img class="persona-photo" src="./assets/persona-office.jpg" alt="Office"/>
             <div style="font-size:11px;font-weight:800;">Desk Professional</div>
             <div style="font-size:10px;color:var(--ink2);">11 AM Desk + Daily Commute</div>
           </div>
           <div class="box-panel" style="padding:6px;">
-            <img class="mini-photo" style="height:68px;margin:0 0 4px;" src="./assets/persona-fitness.jpg" alt="Gym"/>
+            <img class="persona-photo" src="./assets/persona-fitness.jpg" alt="Gym"/>
             <div style="font-size:11px;font-weight:800;">Fitness Beginner</div>
             <div style="font-size:10px;color:var(--ink2);">6 PM Gym Exit · 10g Instant</div>
           </div>
@@ -523,7 +524,7 @@
         </div>
         <div class="inner-2" style="grid-template-columns:1fr 1.15fr;">
           <div>
-            <img id="v5MacroImg" class="mini-photo" style="height:126px; border-color:var(--gold); margin:0;" src="./assets/hero-pack.jpg" alt="Krunch Prototype" />
+            <img id="v5MacroImg" class="mini-photo" style="border-color:var(--gold); margin:0;" src="./assets/hero-pack.jpg" alt="Krunch Prototype" />
             <div style="font-size:10.5px; color:#FDE68A; margin-top:5px;" id="v5VariantLbl"><strong>Variant A:</strong> Krunch Cocoa Crunch (Milk-Protein base + crispy cocoa wafer)</div>
           </div>
           <div class="box-panel">
