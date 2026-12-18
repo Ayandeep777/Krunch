@@ -196,6 +196,14 @@
       .slide-card { width: 100%; max-height: 54vh; }
       .ticks { display: none; }
     }
+    @media (max-width: 640px) {
+      .inner-2 { grid-template-columns: 1fr !important; }
+      .inner-2 > *, .m-grid > *, .box-panel { min-width: 0; max-width: 100%; }
+      .slide-card.expanded { width: calc(100vw - 20px); max-width: calc(100vw - 20px); padding: 14px 12px; }
+      .dock { max-width: calc(100vw - 12px); gap: 3px; padding: 5px 7px; font-size: 10px; }
+      .dock-b { padding: 3px 5px; font-size: 10px; }
+      .dock-num { white-space: nowrap; font-size: 10px; padding: 0 3px; }
+    }
   </style>
 </head>
 <body>
@@ -430,15 +438,15 @@
 
     <!-- 06 -->
     <section class="stop" data-i="5" data-side="r" data-name="06 · Research Kiosk"
-      data-notes="At the Jammu Research Kiosk: we combine 5 kirana + 2 modern-trade store checks in Jammu and 300 coded e-commerce reviews with 16 IDIs and an n=200 quota-controlled survey (150 min, ±7% MoE) running Van Westendorp Price Sensitivity Meter and paired Aaker-Keller brand fit.">
+      data-notes="At the Research Kiosk: we combine 300 coded e-commerce reviews with 16 IDIs and an n=65 quota-controlled survey (±12.2% MoE) running Van Westendorp Price Sensitivity Meter and paired Aaker-Keller brand fit.">
       <article class="slide-card slide-card--ivory">
-        <div class="eyebrow"><span class="acc">06 / 17 · STEP 2A PRIMARY RESEARCH DESIGN</span><span>±7% MOE AT 95% CI</span></div>
-        <div class="scene-badge">3D LANDMARK: JAMMU BAZAAR &amp; RESEARCH KIOSK</div>
-        <h2 class="h2-title">Triangulated plan: <span class="acc">300 reviews, 16 IDIs</span> &amp; quota <span class="cop">n=200</span> survey</h2>
+        <div class="eyebrow"><span class="acc">06 / 17 · STEP 2A PRIMARY RESEARCH DESIGN</span><span>±12.2% MOE AT 95% CI</span></div>
+        <div class="scene-badge">3D LANDMARK: RESEARCH KIOSK &amp; DATA HUB</div>
+        <h2 class="h2-title">Triangulated plan: <span class="acc">300 reviews, 16 IDIs</span> &amp; quota <span class="cop">n=65</span> survey</h2>
         <div class="m-grid">
-          <div class="m-cell"><div class="m-big">300</div><div class="m-cap">Coded Reviews + 7 Jammu Stores</div></div>
+          <div class="m-cell"><div class="m-big">300</div><div class="m-cap">Coded E-Commerce Reviews</div></div>
           <div class="m-cell"><div class="m-big">16</div><div class="m-cap">IDIs (12 Buyers + 4 Retailers)</div></div>
-          <div class="m-cell"><div class="m-big acc">n=200</div><div class="m-cap">150 Min · ±7% MoE @ 95% CI (indicative)</div></div>
+          <div class="m-cell"><div class="m-big acc">n=65</div><div class="m-cap">±12.2% MoE @ 95% CI (indicative)</div></div>
         </div>
         <div class="inner-2" style="grid-template-columns:1.25fr 0.9fr;">
           <div class="box-panel">
@@ -468,7 +476,7 @@
             </div>
           </div>
         </div>
-        <div class="takeaway-strip"><strong>Methodology Guardrails:</strong> Retail audit across <strong>5 kiranas + 2 MT stores in Jammu</strong> &amp; <strong>300 coded reviews</strong> maps aftertaste &amp; price blockers. Quotas avoid campus echo chambers; subgroup margins are wider than ±7% (non-metro n≈60 is ~±12.7%).</div>
+        <div class="takeaway-strip"><strong>Methodology Guardrails:</strong> <strong>300 coded e-commerce reviews</strong> &amp; <strong>16 IDIs</strong> map aftertaste &amp; price blockers. Strict quotas avoid campus echo chambers; subgroup margins are wider than ±12.2% (non-metro n≈20 is ~±22%).</div>
       </article>
     </section>
 
@@ -827,7 +835,7 @@
 
     <!-- 16 -->
     <section class="stop" data-i="15" data-side="r" data-name="16 · Summit & Ask"
-      data-notes="Arriving at the Investor Summit Amphitheater! Group 3 recommends proceeding to blind taste-testing and a Tier-1 campus & quick-commerce pilot for Krunch by Nestlé. Targets: >=35% repeat, <12% cannibalization, >=70% credibility, 250k+ outlets. Limitations: n=200 (±7% MoE) and Jammu audit. Thank you—Q&A!">
+      data-notes="Arriving at the Investor Summit Amphitheater! Group 3 recommends proceeding to blind taste-testing and a Tier-1 campus & quick-commerce pilot for Krunch by Nestlé. Targets: >=35% repeat, <12% cannibalization, >=70% credibility, 250k+ outlets. Limitations: n=65 (±12.2% MoE). Thank you—Q&A!">
       <article class="slide-card slide-card--dark">
         <div class="eyebrow"><span class="gld">16 / 17 · STEP 7 SUCCESS KPIS &amp; RECOMMENDATION</span><span>PILOT ROADMAP &amp; RISKS</span></div>
         <div class="scene-badge">3D LANDMARK: INVESTOR SUMMIT AMPHITHEATER</div>
@@ -851,7 +859,7 @@
           </table>
         </div>
         <div class="takeaway-strip" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div><strong>Pilot Ask:</strong> Approve Wave-1 (M1–M3: Top-8 Q-Com + campuses/gyms) after <strong>≥80% blind sensory parity</strong> → GT scale. <em>Limits: n=200 (±7% MoE, indicative) &amp; Jammu audit.</em></div>
+          <div><strong>Pilot Ask:</strong> Approve Wave-1 (M1–M3: Top-8 Q-Com + campuses/gyms) after <strong>≥80% blind sensory parity</strong> → GT scale. <em>Limits: n=65 (±12.2% MoE, indicative) pilot sample.</em></div>
           <button class="t-btn on" style="white-space:nowrap; flex-shrink:0;" onclick="flyToStop(16)">Next: Farewell →</button>
         </div>
       </article>
